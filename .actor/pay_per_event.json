@@ -1,0 +1,12 @@
+{
+    "page-checked": {
+        "eventTitle": "Page checked",
+        "eventDescription": "Charged once per URL after successfully fetching and snapshotting page content.",
+        "eventPriceUsd": 0.005
+    },
+    "ai-change-analyzed": {
+        "eventTitle": "AI change analyzed",
+        "eventDescription": "Charged only when a page content hash changes and AI semantic diff analysis is executed.",
+        "eventPriceUsd": 0.02
+    }
+}
