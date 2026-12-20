@@ -1,12 +1,12 @@
 {
     "page-checked": {
         "eventTitle": "Page checked",
-        "eventDescription": "Charged once per URL after successfully fetching and snapshotting page content.",
-        "eventPriceUsd": 0.005
+        "eventDescription": "Charged once per URL after successfully fetching and snapshotting page content ($1.00 per 1,000 checks).",
+        "eventPriceUsd": 0.001
     },
     "ai-change-analyzed": {
         "eventTitle": "AI change analyzed",
-        "eventDescription": "Charged only when a page content hash changes and AI semantic diff analysis is executed.",
-        "eventPriceUsd": 0.02
+        "eventDescription": "Charged only when content hash changes AND OpenRouter AI semantic diff analysis succeeds ($10.00 per 1,000 AI analyses; skipped in Zero-Friction mode).",
+        "eventPriceUsd": 0.01
     }
 }
