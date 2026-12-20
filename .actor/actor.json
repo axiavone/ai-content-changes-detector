@@ -1,0 +1,84 @@
+{
+    "actorSpecification": 1,
+    "name": "ai-content-changes-detector",
+    "title": "AI Content Changes Detector",
+    "description": "Monitor web pages for meaningful business changes (pricing, features, ToS, stock) using persistent Key-Value Store snapshots, unified diffs, OpenRouter AI semantic analysis, and webhook alerts.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "python-start"
+    },
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "AI Content Changes Detector Results",
+            "views": {
+                "overview": {
+                    "title": "Change Detection Overview",
+                    "transformation": {
+                        "fields": [
+                            "url",
+                            "status",
+                            "is_meaningful_change",
+                            "severity",
+                            "category",
+                            "summary",
+                            "key_changes",
+                            "checked_at",
+                            "webhook_delivered",
+                            "error"
+                        ]
+                    },
+                    "display": {
+                        "component": "table",
+                        "properties": {
+                            "url": {
+                                "label": "URL",
+                                "format": "link"
+                            },
+                            "status": {
+                                "label": "Status",
+                                "format": "text"
+                            },
+                            "is_meaningful_change": {
+                                "label": "Meaningful Change",
+                                "format": "boolean"
+                            },
+                            "severity": {
+                                "label": "Severity",
+                                "format": "text"
+                            },
+                            "category": {
+                                "label": "Category",
+                                "format": "text"
+                            },
+                            "summary": {
+                                "label": "AI Summary",
+                                "format": "text"
+                            },
+                            "key_changes": {
+                                "label": "Key Changes",
+                                "format": "array"
+                            },
+                            "checked_at": {
+                                "label": "Checked At (UTC)",
+                                "format": "date"
+                            },
+                            "webhook_delivered": {
+                                "label": "Webhook Sent",
+                                "format": "boolean"
+                            },
+                            "error": {
+                                "label": "Error",
+                                "format": "text"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
