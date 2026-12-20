@@ -1,0 +1,73 @@
+{
+    "title": "AI Content Changes Detector Input",
+    "description": "Configure target URLs, persistent snapshot storage, semantic watch instructions, OpenRouter AI model settings, and webhook alerts.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "urls": {
+            "title": "URLs to monitor",
+            "type": "array",
+            "description": "List of HTTP/HTTPS page URLs to check for meaningful content changes.",
+            "editor": "stringList",
+            "prefill": [
+                "https://example.com/pricing"
+            ],
+            "items": {
+                "type": "string"
+            }
+        },
+        "storeName": {
+            "title": "Snapshot Key-Value Store name",
+            "type": "string",
+            "description": "Named Apify Key-Value Store used to persist per-URL content hashes and cleaned text snapshots across scheduled runs.",
+            "default": "ai-change-detector-state",
+            "prefill": "ai-change-detector-state",
+            "editor": "textfield"
+        },
+        "watchInstruction": {
+            "title": "Watch instruction",
+            "type": "string",
+            "description": "Natural-language instructions telling the AI model which business changes matter and what layout or dynamic noise to ignore.",
+            "default": "Detect meaningful business changes such as pricing updates, new features, policy/ToS changes, or stock availability. Ignore ads, timestamps, and minor layout noise.",
+            "prefill": "Detect meaningful business changes such as pricing updates, new features, policy/ToS changes, or stock availability. Ignore ads, timestamps, and minor layout noise.",
+            "editor": "textarea"
+        },
+        "openRouterApiKey": {
+            "title": "OpenRouter API key",
+            "type": "string",
+            "description": "Your OpenRouter API key used to analyze unified diffs when a page hash changes. Optional if OPENROUTER_API_KEY is configured as an Actor environment variable.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "model": {
+            "title": "OpenRouter model ID",
+            "type": "string",
+            "description": "OpenRouter model identifier used for semantic diff classification (e.g., google/gemma-4-31b-it:free, openai/gpt-4o-mini, anthropic/claude-3.5-haiku).",
+            "default": "google/gemma-4-31b-it:free",
+            "prefill": "google/gemma-4-31b-it:free",
+            "editor": "textfield"
+        },
+        "cssSelector": {
+            "title": "CSS selector (optional)",
+            "type": "string",
+            "description": "Optional CSS selector (e.g., 'main', '#pricing-table', '.legal-document') to restrict extraction and diffing to a specific section of the page.",
+            "editor": "textfield"
+        },
+        "webhookUrl": {
+            "title": "Webhook URL (optional)",
+            "type": "string",
+            "description": "Optional HTTP/HTTPS endpoint that receives a POST JSON payload only when is_meaningful_change is true.",
+            "editor": "textfield"
+        },
+        "useApifyProxy": {
+            "title": "Use Apify Proxy",
+            "type": "boolean",
+            "description": "Route outbound HTTP page fetches through Apify Proxy to avoid IP blocks and rate limits.",
+            "default": true,
+            "editor": "checkbox"
+        }
+    },
+    "required": [
+        "urls"
+    ]
+}
