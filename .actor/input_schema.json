@@ -1,6 +1,6 @@
 {
     "title": "AI Content Changes Detector Input",
-    "description": "Configure target URLs, persistent snapshot storage, semantic watch instructions, OpenRouter AI model settings, and webhook alerts.",
+    "description": "Monitor websites for pricing, policy, feature, keyword, and stock changes. Works out of the box in Zero-Friction mode without an API key, or add an OpenRouter key for semantic AI analysis.",
     "type": "object",
     "schemaVersion": 1,
     "properties": {
@@ -32,17 +32,69 @@
             "prefill": "Detect meaningful business changes such as pricing updates, new features, policy/ToS changes, or stock availability. Ignore ads, timestamps, and minor layout noise.",
             "editor": "textarea"
         },
-        "openRouterApiKey": {
-            "title": "OpenRouter API key",
+        "onlyChanges": {
+            "title": "Only output changed pages & baselines",
+            "type": "boolean",
+            "description": "When enabled, suppresses 'unchanged' rows from the output dataset so downstream automations and exports only receive baselines, real changes, and errors.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "watchedKeywords": {
+            "title": "Watched keywords (optional)",
+            "type": "array",
+            "description": "Optional list of case-insensitive keywords or phrases to track (e.g., 'sold out', 'free trial', 'discount'). Reports keywords_added and keywords_removed on every changed page.",
+            "editor": "stringList",
+            "items": {
+                "type": "string"
+            }
+        },
+        "ignorePatterns": {
+            "title": "Ignore regex patterns (optional)",
+            "type": "array",
+            "description": "Optional list of regular expressions stripped from cleaned text BEFORE SHA-256 hashing to prevent false positives from timestamps, counters, or session tokens (e.g., '\\d{4}-\\d{2}-\\d{2}', 'Updated \\d+ mins ago').",
+            "editor": "stringList",
+            "items": {
+                "type": "string"
+            }
+        },
+        "resetBaseline": {
+            "title": "Reset baseline snapshot",
+            "type": "boolean",
+            "description": "Force-overwrite the stored baseline snapshot for every URL without calling AI or firing webhook alerts.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "minSeverityToAlert": {
+            "title": "Minimum severity for webhook alerts",
             "type": "string",
-            "description": "Your OpenRouter API key used to analyze unified diffs when a page hash changes. Optional if OPENROUTER_API_KEY is configured as an Actor environment variable.",
+            "description": "Minimum severity threshold required before sending a webhook alert when a meaningful change is detected.",
+            "default": "medium",
+            "prefill": "medium",
+            "editor": "select",
+            "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+            ],
+            "enumTitles": [
+                "Low (alert on all meaningful changes)",
+                "Medium (recommended default)",
+                "High (major pricing, feature, or legal changes)",
+                "Critical (urgent policy, outage, or major breaking changes)"
+            ]
+        },
+        "openRouterApiKey": {
+            "title": "OpenRouter API key (optional)",
+            "type": "string",
+            "description": "Optional OpenRouter API key for semantic AI classification. Leave empty to run in Zero-Friction heuristic mode ($0.001/check only, zero AI fee).",
             "editor": "textfield",
             "isSecret": true
         },
         "model": {
             "title": "OpenRouter model ID",
             "type": "string",
-            "description": "OpenRouter model identifier used for semantic diff classification (e.g., google/gemma-4-31b-it:free, openai/gpt-4o-mini, anthropic/claude-3.5-haiku).",
+            "description": "OpenRouter model identifier used for semantic diff classification. Automatically retries once with 'openrouter/free' if the primary model fails.",
             "default": "google/gemma-4-31b-it:free",
             "prefill": "google/gemma-4-31b-it:free",
             "editor": "textfield"
@@ -56,13 +108,13 @@
         "webhookUrl": {
             "title": "Webhook URL (optional)",
             "type": "string",
-            "description": "Optional HTTP/HTTPS endpoint that receives a POST JSON payload only when is_meaningful_change is true.",
+            "description": "Optional Slack (hooks.slack.com), Discord (discord.com/api/webhooks), n8n, Zapier, Make, or custom HTTP webhook URL. Auto-formatted per platform and triggered only on meaningful changes meeting minSeverityToAlert.",
             "editor": "textfield"
         },
         "useApifyProxy": {
             "title": "Use Apify Proxy",
             "type": "boolean",
-            "description": "Route outbound HTTP page fetches through Apify Proxy to avoid IP blocks and rate limits.",
+            "description": "Route outbound HTTP fetches through Apify Proxy with automatic single direct fallback if the proxy request fails.",
             "default": true,
             "editor": "checkbox"
         }
