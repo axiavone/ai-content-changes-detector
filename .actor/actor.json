@@ -11,6 +11,18 @@
     "dockerfile": "../Dockerfile",
     "readme": "../README.md",
     "input": "./input_schema.json",
+    "output": {
+        "actorOutputSchemaVersion": 1,
+        "title": "AI Content Changes Detector Output",
+        "properties": {
+            "results": {
+                "type": "string",
+                "title": "Change Detection Results",
+                "description": "Structured webpage change detection and AI semantic analysis results.",
+                "template": "{{links.apiDefaultDatasetUrl}}/items"
+            }
+        }
+    },
     "storages": {
         "dataset": {
             "actorSpecification": 1,
